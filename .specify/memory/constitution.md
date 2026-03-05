@@ -1,50 +1,62 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+# Photo Organizer Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. User Experience First
+Every feature MUST be designed with the end user in mind. Interface designs MUST prioritize clarity, simplicity, and accessibility. User feedback MUST be collected and incorporated iteratively. All interactions MUST provide clear feedback within 200ms. Error messages MUST be actionable and user-friendly.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+**Rationale**: Photo organization is a personal task; users must feel in control and confident using the tool.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. Data Security (NON-NEGOTIABLE)
+User photos and metadata are personal assets that MUST be protected at all costs. All local data MUST be stored with appropriate encryption. Network transmissions MUST use TLS 1.2+. No user data MAY be transmitted to external services without explicit consent. Backup and recovery mechanisms MUST preserve data integrity.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+**Rationale**: Users trust photo organizers with irreplaceable memories; a breach destroys that trust permanently.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. Performance Optimization
+Applications MUST respond to user actions within 100ms for UI interactions. Background processing MUST NOT block the main thread. Large photo libraries (10,000+) MUST be handled efficiently with lazy loading and pagination. Memory usage MUST stay below 500MB during normal operation. Image processing operations MUST be cancellable.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+**Rationale**: Photo libraries grow quickly; performance degrades without intentional optimization, making the tool unusable.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Code Maintainability
+Code MUST follow consistent style guidelines and be self-documenting. Complex logic MUST be well-commented with the "why", not just the "what". All public APIs MUST have documentation. Refactoring MUST not break existing functionality without explicit migration paths. Dependencies MUST be kept minimal and up-to-date.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+**Rationale**: A maintainable codebase enables sustained development and reduces bug introduction rates.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Additional Constraints
+
+### Security Requirements
+- All user input MUST be validated and sanitized
+- Sensitive configuration MUST never be committed to version control
+- Security vulnerabilities MUST be addressed within 24 hours of discovery
+
+### Quality Standards
+- Unit test coverage MUST exceed 80% for core business logic
+- All new features MUST include integration tests
+- Performance benchmarks MUST be run before each release
+
+## Development Workflow
+
+### Code Review
+- All changes MUST be reviewed by at least one other contributor
+- Security-sensitive changes require two approvals
+- Performance impacts MUST be documented in PR descriptions
+
+### Testing Gates
+- Unit tests MUST pass before merging
+- Integration tests MUST pass on the main branch
+- Performance regression tests MUST not exceed 10% degradation
+
+### Release Process
+- Version numbers MUST follow semantic versioning
+- Breaking changes MUST be documented in changelogs
+- Release candidates MUST be tested on representative datasets
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution supersedes all other development practices. Amendments require:
+1. A proposed change with documented rationale
+2. Review by at least two contributors
+3. A migration plan if existing users are affected
+4. Update to version number following semantic versioning rules
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-03-05 | **Last Amended**: 2026-03-05
